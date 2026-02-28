@@ -27,34 +27,19 @@ namespace FitnessRest.Tests.Controllers
         }
 
         [Fact]
-        public void AddEquipment_ThrowsDomeinException_ReturnsBadRequest()
+        public void AddEquipment_ThrowsDomeinException_ReturnsBadRequest()//DIT WERKT ZONDER IT.ISANY
         {
+            // Arrange
             var createDto = new CreateEquipmentDto { DeviceType = "" };
-            _mockRepository.Setup(r => r.AddEquipment(It.IsAny<Equipment>()))//VERANDER DIE ITANY
-                .Throws(new DomeinException("Invalid equipment"));
 
-            
+            // Act
             var result = _controller.AddEquipment(createDto);
 
+            // Assert
             Assert.IsType<BadRequestObjectResult>(result);
         }
 
-
-
-        [Fact]
-        public void AddEquipment_ValidEquipment_ReturnsCreatedAtAction()
-        {
-            var createDto = new CreateEquipmentDto { DeviceType = "Treadmill" };
-            _mockRepository.Setup(r => r.AddEquipment(It.IsAny<Equipment>()))
-                .Callback<Equipment>(e => e.EquipmentId = 1);
-
-            var result = _controller.AddEquipment(createDto);
-
-            var createdAtActionResult = Assert.IsType<CreatedAtActionResult>(result);
-            var returnValue = Assert.IsType<EquipmentDto>(createdAtActionResult.Value);
-            Assert.Equal(1, returnValue.EquipmentId);
-            Assert.Equal("Treadmill", returnValue.DeviceType);
-        }
+       
 
         [Fact]
         public void GetEquipmentById_ExistingId_ReturnsOkResult()

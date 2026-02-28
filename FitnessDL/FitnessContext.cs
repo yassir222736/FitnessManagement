@@ -26,11 +26,12 @@ namespace FitnessDL
         public DbSet<ProgramMemberEF> ProgramMembers { get; set; }
         public DbSet<ReservationDetailEF> ReservationDetails { get; set; }
 
-        //onconfiguring
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(@"Data Source=LENOVOYSR\SQLEXPRESS;Initial Catalog=fitnessdbtest;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;");
-
+            if (!optionsBuilder.IsConfigured)
+            {
+                // Connection string wordt geconfigureerd via appsettings.json in Program.cs
+            }
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -77,10 +77,20 @@
 
                 <!-- Equipment Selection -->
                 <TextBlock Text="Toestel:" Margin="0,0,0,5"/>
-                <ComboBox x:Name="EquipmentComboBox"
-                          Margin="0,0,0,10"
-                          DisplayMemberPath="DeviceType"/>
-
+                <!-- Equipment Selection -->
+                <TextBlock Text="Toestel:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="EquipmentComboBox" Margin="0,0,0,10">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                <Run Text="{Binding DeviceType}"/>
+                <Run Text=" (#"/>
+                <Run Text="{Binding EquipmentId}"/>
+                <Run Text=")"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
                 <!-- Date Selection -->
                 <TextBlock Text="Datum:" Margin="0,0,0,5"/>
                 <DatePicker x:Name="ReservationDate" 

@@ -50,12 +50,8 @@ namespace FitnessRest.Controllers
                 if (equipment == null)
                     return NotFound($"Toestel met ID {id} niet gevonden.");
 
-                return Ok(new EquipmentDto
-                {
-                    EquipmentId = equipment.EquipmentId,
-                    DeviceType = equipment.DeviceType,
-                    InMaintenance = equipment.InMaintenance
-                });
+                // Direct teruggeven van het domeinobject
+                return Ok(equipment);
             }
             catch (DomeinException ex)
             {

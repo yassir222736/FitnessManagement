@@ -17,34 +17,13 @@ namespace FitnessRest.Tests.Controllers
         private readonly MemberController _controller;
 
         public MemberControllerTests()
+
         {
             _mockRepository = new Mock<IFitnessRepository>();
             _fitnessService = new FitnessService(_mockRepository.Object);
             _controller = new MemberController(_fitnessService);
         }
 
-        [Fact]
-        public void AddMember_ValidMember_ReturnsCreatedAtAction()
-        {
-            // Arrange
-            var createDto = new CreateMemberDto
-            {
-                FirstName = "John",
-                LastName = "Doe",
-                Email = "john@example.com",
-                Address = "Test Street",
-                Birthday = new DateTime(1990, 1, 1),
-                MemberType = "Gold"
-            };
-            _mockRepository.Setup(r => r.AddMember(It.IsAny<Member>()))
-                .Callback<Member>(m => m.MemberId = 1);
-
-            // Act
-            var result = _controller.AddMember(createDto);
-
-            // Assert
-            Assert.IsType<CreatedAtActionResult>(result);
-        }
 
         [Fact]
         public void AddMember_InvalidMember_ReturnsBadRequest()

@@ -33,8 +33,11 @@ namespace FitnessBL.Model
             InMaintenance = inMaintenance;
         }
 
-        public Equipment( string deviceType, bool inMaintenance = false)
+        public Equipment(string deviceType, bool inMaintenance = false)
         {
+            if (string.IsNullOrWhiteSpace(deviceType))
+                throw new DomeinException("Het type toestel mag niet leeg zijn.");
+
             DeviceType = deviceType;
             InMaintenance = inMaintenance;
         }

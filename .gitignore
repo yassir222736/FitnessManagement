@@ -10,6 +10,9 @@
 *.userosscache
 *.sln.docstates
 
+# Local development settings (may contain connection strings/secrets)
+appsettings.Development.json
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

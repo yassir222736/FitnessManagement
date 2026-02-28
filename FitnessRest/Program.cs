@@ -14,7 +14,7 @@ namespace FitnessRest
 
             // **Database Context Registreren**
             builder.Services.AddDbContext<FitnessContext>(options =>
-                options.UseSqlServer(@"Data Source=LENOVOYSR\SQLEXPRESS;Initial Catalog=fitnessdbtest;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;"));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("FitnessDb")));
 
             // **Scoped Registraties**
             builder.Services.AddScoped<IFitnessRepository, FitnessRepository>();
